@@ -1,13 +1,21 @@
+---
+title: Decision Advisor Skill
+author: Utkarsh Kulkarni
+year: 2026
+license: MIT
+description: A structured AI decision-making pipeline for generating precise recommendations from vague queries
+---
+
 # Decision Advisor Skill
 
 ## Overview
 This skill helps convert vague user queries into highly specific, actionable decisions using a structured multi-step reasoning pipeline.
 
 ## Flow
-1. Intent Analysis → ask clarifying questions
-2. Context Builder → build structured user profile
-3. Search Decider → decide if external data is needed
-4. Reasoning Engine → generate final recommendation
+1. Intent Analysis → ask clarifying questions  
+2. Context Builder → build structured user profile  
+3. Search Decider → decide if external data is needed  
+4. Reasoning Engine → generate final recommendation  
 
 ---
 
@@ -34,7 +42,8 @@ Return ONLY JSON:
 "domain": "one word domain label",
 "questions": [
 "question 1",
-"question 2"
+"question 2",
+"question 3"
 ]
 }
 ```
@@ -48,19 +57,21 @@ A user asked this question: "{query}"
 We asked them these clarifying questions:
 {questions}
 
-They gave these answers:
+They gave these answers (in the same order):
 {answers}
 
-Return structured JSON profile.
+Build a structured user profile and return JSON.
 ```
 
 ---
 
 ### SEARCH_DECIDER_PROMPT
 ```
-Decide if web search is needed.
+A user needs a decision on this topic: "{query}"
 
-Return JSON:
+Their profile: {profile}
+
+Return ONLY JSON:
 {
 "should_search": true,
 "search_query": "short query"
@@ -71,5 +82,10 @@ Return JSON:
 
 ### REASONING_PROMPT
 ```
-Give final structured recommendation.
+Give structured recommendation with:
+- Recommendation
+- Reasoning
+- Tradeoffs
+- What would change this
+- Next steps
 ```
